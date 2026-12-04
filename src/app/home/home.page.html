@@ -24,12 +24,22 @@
     </ion-toolbar>
   </ion-header>
 
-  <div class="ion-padding">
-    <ion-button expand="block" color="secondary" routerLink="/movimiento-nuevo">
-      <ion-icon name="add-circle-outline"></ion-icon>
-      Añadir Movimiento
-    </ion-button>
+  <div class="ion-list">
+    <div class="ion-item">
+      <label for="nuevo-movimiento">Nuevo Movimiento</label>
+      <input
+        id="nuevo-movimiento"
+        type="text"
+        placeholder="¿Qué necesitas hacer?"
+        [value]="nuevoMovimiento.titulo"
+        (input)="nuevoMovimiento.titulo = $any($event.target).value">
+    </div>
   </div>
+
+  <!-- <ion-button expand="block" (click)="agregarMovimiento()"
+    class="ion-margin-top ion-margin-bottom">
+    Añadir Movimiento
+  </ion-button> -->
 
   <!-- Directiva *ngIf: este div solo existirá en el DOM si la condición es verdadera -->
   <div *ngIf="listaDeMovimientos.length === 0" class="mensaje-vacio">
@@ -151,6 +161,10 @@
           </ion-card-content>
 
         </ion-card>
+        <ion-button expand="block" (click)="mostrarToast()">Toast</ion-button>
+<ion-button expand="block" (click)="mostrarAlertaSimple()" color="secondary">Alerta Info</ion-button>
+<ion-button expand="block" (click)="mostrarAlertaConfirmacion()" color="danger">Alerta Confirmar</ion-button>
+<ion-button expand="block" (click)="abrirModal()" color="warning">Abrir Modal</ion-button>
 
       </ion-col>
 
