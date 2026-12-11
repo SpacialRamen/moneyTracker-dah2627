@@ -185,7 +185,7 @@ export class HomePage {
 
   async mostrarToast() {
     const toast = await this.toastController.create({
-      message: '¡Hola! Esto es una notificación Toast.',
+      message: 'Este mes has gastado ' + this.totalGastos + ' €. Has empezado el mes con ' + (this.saldoDisponible + this.totalGastos) + ' €',
       duration: 2000, // Se cierra solo a los 2 segundos
       position: 'bottom', // 'top', 'middle', 'bottom'
       color: 'success',   // Color del tema (opcional)
